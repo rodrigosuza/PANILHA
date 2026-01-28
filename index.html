@@ -43,15 +43,22 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        /* Layout Improvements for Stickiness */
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            /* Prevent global scroll */
+        }
+
         body {
             font-family: var(--font-family);
             background-color: var(--bg-body);
             color: var(--text-main);
             margin: 0;
-            padding: 15px;
+            padding: 0;
             display: flex;
             justify-content: center;
-            min-height: 100vh;
             overscroll-behavior-y: none;
             transition: background-color 0.3s, color 0.3s;
         }
@@ -59,10 +66,13 @@
         #app {
             width: 100%;
             max-width: 600px;
+            height: 100%;
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            padding-bottom: 90px;
+            padding: 15px;
+            /* Container padding */
+            padding-bottom: 0;
+            /* List handles bottom padding */
         }
 
         /* Overlays */
@@ -125,7 +135,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 5px;
+            margin-bottom: 10px;
+            flex-shrink: 0;
+            /* Keep Fixed */
         }
 
         h1 {
@@ -161,7 +173,8 @@
         .view-section {
             display: none;
             flex-direction: column;
-            gap: 15px;
+            height: 100%;
+            /* Fill remaining space */
         }
 
         .view-section.active {
@@ -191,6 +204,8 @@
             flex-direction: column;
             gap: 8px;
             border: 1px solid var(--border-color);
+            flex-shrink: 0;
+            /* Keep Fixed */
         }
 
         .card-label {
@@ -243,6 +258,10 @@
         .filters {
             display: flex;
             gap: 8px;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            flex-shrink: 0;
+            /* Keep Fixed */
         }
 
         .filter-btn {
@@ -265,11 +284,29 @@
             font-weight: 500;
         }
 
-        /* List */
+        /* List - SCROLLABLE AREA */
         .expense-list {
             display: flex;
             flex-direction: column;
             gap: 8px;
+            flex: 1;
+            /* Take remaining height */
+            overflow-y: auto;
+            /* Scrollable */
+            padding-bottom: 90px;
+            /* Space for FAB */
+            padding-top: 10px;
+
+            /* Hide Scrollbar */
+            scrollbar-width: none;
+            /* Firefox */
+            -ms-overflow-style: none;
+            /* IE */
+        }
+
+        .expense-list::-webkit-scrollbar {
+            display: none;
+            /* Chrome/Safari */
         }
 
         .expense-item {
@@ -281,6 +318,8 @@
             align-items: center;
             gap: 12px;
             transition: 0.2s;
+            flex-shrink: 0;
+            /* Prevent shrinking */
         }
 
         .check-circle {
@@ -305,8 +344,10 @@
 
         .expense-info {
             flex: 1;
+            min-width: 0;
         }
 
+        /* Text truncate fix */
         .expense-header {
             display: flex;
             justify-content: space-between;
@@ -316,6 +357,10 @@
         .expense-desc {
             font-weight: 600;
             font-size: 0.95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 150px;
         }
 
         .expense-desc.strikethrough {
@@ -326,6 +371,8 @@
         .expense-val {
             font-weight: 700;
             font-size: 0.95rem;
+            white-space: nowrap;
+            margin-left: 8px;
         }
 
         .expense-sub {
@@ -351,7 +398,17 @@
             color: var(--text-muted);
         }
 
-        /* NEW IMPROVED CHART */
+        /* Reports View fixes */
+        #view-reports {
+            overflow-y: auto;
+            padding-bottom: 90px;
+        }
+
+        #view-reports::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* CHART */
         .chart-container {
             display: flex;
             justify-content: space-between;
@@ -361,7 +418,6 @@
             position: relative;
         }
 
-        /* Grid Lines */
         .chart-grid {
             position: absolute;
             top: 20px;
@@ -438,7 +494,7 @@
             top: -30px;
         }
 
-        /* Category List Improved */
+        /* Category List */
         .cat-item {
             display: flex;
             align-items: center;
@@ -680,7 +736,6 @@
                 </div>
 
                 <div class="chart-container" id="history-chart">
-                    <!-- Grid Lines -->
                     <div class="chart-grid">
                         <div class="grid-line"></div>
                         <div class="grid-line"></div>
@@ -688,11 +743,10 @@
                         <div class="grid-line"></div>
                         <div class="grid-line" style="border-style:solid;"></div>
                     </div>
-                    <!-- Bars will be injected here -->
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" style="margin-top: 15px;">
                 <h3 style="margin-top:0;">Categorias do Mês</h3>
                 <div id="category-report-list"></div>
             </div>
