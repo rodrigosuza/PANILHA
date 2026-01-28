@@ -1,0 +1,16 @@
+{
+  "name": "planilha-pro",
+  "version": "1.0.0",
+  "description": "Planilha de Gastos Pro",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
